@@ -1,60 +1,82 @@
 # TODO
 
-A modern and lightweight task management application designed to help users organize daily work, track priorities, and stay productive.
+[![Last commit](https://img.shields.io/github/last-commit/k4rpenko/TODO?logo=github)](https://github.com/k4rpenko/TODO/commits/main)
 
-## Overview
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4)
+![EF Core 8](https://img.shields.io/badge/EF%20Core-8-512BD4)
+![Angular 21](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-storage-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-cache-DC382D?logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
 
-TODO is a full-stack productivity app built to simplify task management in a clean and intuitive interface. It helps users create, update, complete, and manage their tasks efficiently from a single place.
-
-The project combines a robust backend with a responsive frontend, making it easy to use across devices while keeping the codebase maintainable and scalable.
+Full-stack task and card management application built with **Clean Architecture** on **ASP.NET Core 8** and an **Angular 21** frontend, backed by **PostgreSQL** and **Redis**.
 
 ## Features
 
-- Create and manage personal tasks
-- Mark tasks as completed or pending
-- Organize work by priority and status
-- Clean and responsive user interface
-- Modern frontend experience with TypeScript and SCSS
-- Backend powered by C#
-- Containerized deployment support with Docker
+- **User Authentication & Accounts** — registration, sign-in, cookie-based sessions, and password hashing (`Auth`, `User`, `Hash`).
+- **Task Cards & Checklist Items** — organize work into structured `ToDoCard` boards and `ToDoItem` entries (`Card`, `CardItem`).
+- **Validation & API Docs** — request validation via **FluentValidation** and interactive OpenAPI documentation via **Swagger / Swashbuckle**.
+- **Caching & Persistence** — **PostgreSQL** with Entity Framework Core 8 (`DALPostgresSQL`) paired with **Redis** (`DALRedis`).
+- **Responsive Angular 21 UI** — built with TypeScript, SCSS, Bootstrap 5.3, and Vitest unit tests.
 
-## Tech Stack
+## Architecture
 
-- Backend: C#
-- Frontend: HTML, TypeScript, SCSS
-- Deployment: Docker
-- Architecture: Full-stack web application
+```mermaid
+flowchart LR
+    UI["Angular 21 Client<br/>Bootstrap 5 · TypeScript"] -->|REST API| API["ASP.NET Core 8<br/>Auth · User · Card · CardItem"]
+    API --> App["Applications Layer"]
+    App --> Core["Core Models<br/>UserModel · ToDoCard · ToDoItem"]
+    App --> PG[("PostgreSQL<br/>DALPostgresSQL")]
+    App --> Redis[("Redis<br/>DALRedis")]
+```
 
-## Why TODO?
+## Project Structure
 
-Managing tasks should be simple, fast, and distraction-free. TODO focuses on usability and clarity, offering a streamlined experience for individuals and teams who want to stay on top of their responsibilities without unnecessary complexity.
-
-## Project Goals
-
-- Deliver an intuitive task management experience
-- Combine reliability with simplicity
-- Provide a maintainable full-stack architecture
-- Support easy deployment in modern development environments
+```text
+TODO/
+├── Client/                      # Angular 21 frontend (Bootstrap 5.3, SCSS, Vitest)
+└── Server/                      # .NET 8 solution (Server.slnx)
+    ├── Server/                  # ASP.NET Core Web API (Auth, User, Card, CardItem controllers)
+    ├── Applications/            # Application services & business logic
+    ├── Core/                    # Domain models (UserModel, ToDoCard, ToDoItem) & requests
+    ├── DALPostgresSQL/          # PostgreSQL + EF Core data access
+    ├── DALRedis/                # Redis data access / caching
+    ├── Hash/                    # Password & token hashing
+    ├── Test/                    # Backend test project
+    └── docker-compose.yml       # Docker Compose configuration
+```
 
 ## Getting Started
 
-1. Clone the repository
-2. Restore dependencies
-3. Configure environment settings if required
-4. Run the application locally
-5. Start managing tasks
+### Backend (.NET 8 / Docker)
 
-## Development
+Configure PostgreSQL and Redis connection strings in `Server/Server/appsettings.Development.json`, then run:
 
-This project is structured as a full-stack application with:
-- a C# backend for business logic and data handling
-- a frontend layer built with HTML, TypeScript, and SCSS
-- Docker support for streamlined setup and deployment
+```bash
+cd Server
+docker compose up --build
+```
 
-## License
+Or run directly with the .NET 8 SDK:
 
-This project is available under the terms of the repository license.
+```bash
+cd Server/Server
+dotnet run
+```
 
-## Contribution
+### Frontend (Angular 21)
 
-Contributions are welcome. If you want to improve the project, feel free to fork the repository, make changes, and submit a pull request.
+```bash
+cd Client
+npm install
+npm start
+```
+
+Run frontend tests:
+
+```bash
+npm test
+```
