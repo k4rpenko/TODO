@@ -12,26 +12,15 @@
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white)
 
-Full-stack task and card management application built with **Clean Architecture** on **ASP.NET Core 8** and an **Angular 21** frontend, backed by **PostgreSQL** and **Redis**.
+Full-stack task and card management application built with **Clean Architecture** on **ASP.NET Core 8** and an **Angular 21** frontend, backed by **PostgreSQL** and **Redis**
 
 ## Features
 
-- **User Authentication & Accounts** — registration, sign-in, cookie-based sessions, and password hashing (`Auth`, `User`, `Hash`).
-- **Task Cards & Checklist Items** — organize work into structured `ToDoCard` boards and `ToDoItem` entries (`Card`, `CardItem`).
-- **Validation & API Docs** — request validation via **FluentValidation** and interactive OpenAPI documentation via **Swagger / Swashbuckle**.
-- **Caching & Persistence** — **PostgreSQL** with Entity Framework Core 8 (`DALPostgresSQL`) paired with **Redis** (`DALRedis`).
-- **Responsive Angular 21 UI** — built with TypeScript, SCSS, Bootstrap 5.3, and Vitest unit tests.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    UI["Angular 21 Client<br/>Bootstrap 5 · TypeScript"] -->|REST API| API["ASP.NET Core 8<br/>Auth · User · Card · CardItem"]
-    API --> App["Applications Layer"]
-    App --> Core["Core Models<br/>UserModel · ToDoCard · ToDoItem"]
-    App --> PG[("PostgreSQL<br/>DALPostgresSQL")]
-    App --> Redis[("Redis<br/>DALRedis")]
-```
+- **User Authentication & Accounts** — registration, sign-in, cookie-based sessions, and password hashing (`Auth`, `User`, `Hash`)
+- **Task Cards & Checklist Items** — organize work into structured `ToDoCard` boards and `ToDoItem` entries (`Card`, `CardItem`)
+- **Validation & API Docs** — request validation via **FluentValidation** and interactive OpenAPI documentation via **Swagger / Swashbuckle**
+- **Caching & Persistence** — **PostgreSQL** with Entity Framework Core 8 (`DALPostgresSQL`) paired with **Redis** (`DALRedis`)
+- **Responsive Angular 21 UI** — built with TypeScript, SCSS, Bootstrap 5.3, and Vitest unit tests
 
 ## Project Structure
 
